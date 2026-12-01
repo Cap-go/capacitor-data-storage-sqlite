@@ -190,6 +190,19 @@ case "$platform" in
       bunx cap add android
     fi
     bunx cap sync android
+    # Capacitor 9 / AGP 9: the throwaway app must not share the plugin's Android namespace (android.uniquePackageNames),
+    # and the Capacitor 9 app template (release minifyEnabled true, no shrinkResources) makes AGP 9.4 lint crash
+    # in its SARIF reporter on NotShrinkingResources. Fix both in the generated app before building it.
+    app_gradle=android/app/build.gradle
+    plugin_ns="$(grep -oE 'namespace[[:space:]]*=?[[:space:]]*"[^"]+"' "$repo_root/android/build.gradle" | head -1 | sed -E 's/.*"([^"]+)"/\1/' || true)"
+    app_ns="$(grep -oE 'namespace[[:space:]]*=?[[:space:]]*"[^"]+"' "$app_gradle" | head -1 | sed -E 's/.*"([^"]+)"/\1/' || true)"
+    if [ -n "$plugin_ns" ] && [ "$plugin_ns" = "$app_ns" ]; then
+      sed -i -E "s/namespace[[:space:]]*=?[[:space:]]*\"$app_ns\"/namespace = \"$app_ns.example\"/" "$app_gradle"
+      sed -i "s/android:name=\"\.MainActivity\"/android:name=\"$app_ns.MainActivity\"/" android/app/src/main/AndroidManifest.xml
+    fi
+    if grep -q 'minifyEnabled true' "$app_gradle" && ! grep -q 'shrinkResources' "$app_gradle"; then
+      sed -i -E 's/^([[:space:]]*)minifyEnabled true$/&\n\1shrinkResources true/' "$app_gradle"
+    fi
     cd android
     ./gradlew build test assembleRelease
     assert_packed_consumer_rules_applied "${packed_packages[0]}" "$repo_root"
