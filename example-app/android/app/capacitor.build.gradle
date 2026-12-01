@@ -9,7 +9,6 @@ android {
 
 dependencies {
     implementation project(':capgo-capacitor-data-storage-sqlite')
-    implementation project(':capgo-capacitor-updater')
     implementation project(':capacitor-splash-screen')
 
 }
