@@ -54,6 +54,8 @@ We build, improve and fix our plugins with heavy use of AI, so issues usually ge
 <p align="center">
   Capacitor Data Storage SQlite Plugin is a custom Native Capacitor plugin providing a key-value permanent store for simple data of <strong>type string only</strong> to SQLite on IOS, Android and Electron platforms and to IndexDB for the Web platform.</p>
 
+<a id="why-data-storage-sqlite"></a>
+
 ## Why use the Capacitor Data Storage SQLite plugin?
 
 A maintained, community-driven plugin providing simple key-value storage backed by SQLite. Originally created by @jepiqueau and now maintained by Capgo:
@@ -97,6 +99,8 @@ meaning that it will not work in IE11 without additional JavaScript transformati
 
 Read the full [Capacitor Data Storage SQLite plugin documentation](https://capgo.app/docs/plugins/data-storage-sqlite/) on the Capgo docs.
 
+<a id="compatibility"></a>
+
 ## Capacitor version compatibility
 
 | Plugin version | Capacitor compatibility | Maintained |
@@ -108,6 +112,8 @@ Read the full [Capacitor Data Storage SQLite plugin documentation](https://capgo
 | v5.\*.\*       | v5.\*.\*                | ❌          |
 
 > **Note:** The major version of this plugin follows the major version of Capacitor. Use the version that matches your Capacitor installation (e.g., plugin v9 for Capacitor 9). Only the latest major version is actively maintained.
+
+<a id="installation"></a>
 
 ## Install the Capacitor Data Storage SQLite plugin
 
@@ -197,6 +203,8 @@ No configuration required for this plugin
 | isJsonValid                  | ✅      | ✅  | ✅       | ✅  |
 | importFromJson               | ✅      | ✅  | ✅       | ✅  |
 | exportToJson                 | ✅      | ✅  | ✅       | ✅  |
+
+<a id="documentation-1"></a>
 
 ## API and usage guides
 
