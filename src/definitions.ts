@@ -177,9 +177,9 @@ export interface capOpenStorageOptions {
   /**
    * Set the mode for database encryption on iOS and Android.
    *
-   * - `encryption` — encrypt an existing plaintext database with the configured passphrase
-   * - `secret` — open or create an encrypted database with the configured passphrase
-   * - `newsecret` — rekey an encrypted database from `encryptionSecret` to `encryptionNewSecret`
+   * - `encryption`: encrypt an existing plaintext database with the configured passphrase
+   * - `secret`: open or create an encrypted database with the configured passphrase
+   * - `newsecret`: rekey an encrypted database from `encryptionSecret` to `encryptionNewSecret`
    *
    * Passphrases are set in `capacitor.config` under `plugins.CapgoCapacitorDataStorageSqlite`
    * (see {@link CapgoCapacitorDataStorageSqliteConfig}). Defaults are defined in the plugin's

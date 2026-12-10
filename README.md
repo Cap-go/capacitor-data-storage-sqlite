@@ -1,11 +1,15 @@
+# Capacitor Data Storage SQLite Plugin
+
 Store key and value strings in SQLite from your Capacitor app, with multiple stores and tables and optional encryption on iOS and Android. A simple, persistent alternative to localStorage.
+
+`@capgo/capacitor-data-storage-sqlite` is a Capacitor plugin for iOS, Android, Electron and Web, usable in Ionic and plain Capacitor apps.
 
 <a href="https://capgo.app/?ref=plugin_data_storage_sqlite"><img src="https://capgo.app/readme-banner.svg?repo=Cap-go/capacitor-data-storage-sqlite" alt="Capgo - Build Capacitor apps with AI, ship updates instantly" /></a>
 
 <div align="center">
   <p><b>Capgo</b>: push fixes to your Capacitor users in minutes, build signed iOS and Android apps without a Mac, and roll back in one click.</p>
   <h2><a href="https://capgo.app/register/?ref=plugin_data_storage_sqlite">➡️ Get started for free</a></h2>
-  <p>14-day unlimited free trial. No credit card required</p>
+  <p>14-day free trial. No credit card required</p>
 </div>
 
 > 🤖 **Building with an AI coding agent?** Install [Capgo skills](https://capgo.app/skills/?ref=plugin_data_storage_sqlite) so Claude Code, Codex, Cursor, Copilot, or Gemini CLI know how to install and use `@capgo/capacitor-data-storage-sqlite` in your Capacitor app: `npx skills add Cap-go/capgo-skills`. Then ask your agent: *"Add @capgo/capacitor-data-storage-sqlite to my Capacitor app and wire it up."* [Agent setup guides](https://capgo.app/agents/?ref=plugin_data_storage_sqlite) · [Hosted MCP](https://capgo.app/docs/ai/mcp/?ref=plugin_data_storage_sqlite)
@@ -33,13 +37,11 @@ We build, improve and fix our plugins with heavy use of AI, so issues usually ge
 - **Encryption**: optional encrypted stores on iOS and Android via SQLCipher.
 - **JSON import and export**: `importFromJson()`, `isJsonValid()` and `exportToJson()`.
 - **Filtering**: `filtervalues()` returns values for keys that match a filter.
-- **Platforms**: iOS, Android and Web. Web stores data in the browser with the same key value API.
+- **Platforms**: iOS, Android, Electron and Web. Web stores data in the browser with the same key value API.
 
-<p align="center"><br><img src="https://user-images.githubusercontent.com/236501/85893648-1c92e880-b7a8-11ea-926d-95355b8175c7.png" width="128" height="128" /></p>
+<p align="center"><br><img src="https://user-images.githubusercontent.com/236501/85893648-1c92e880-b7a8-11ea-926d-95355b8175c7.png" alt="Capacitor Data Storage SQLite plugin logo" width="128" height="128" /></p>
 <h3 align="center">DATA STORAGE SQLITE</h3>
 <p align="center"><strong><code>@capgo/capacitor-data-storage-sqlite</code></strong></p>
-<br>
-<p align="center" style="font-size:50px;color:red"><strong>CAPACITOR 6</strong></p><br>
 <br>
 <!-- Note from the Owner - Start -->
 <p align="center" style="font-size:50px;color:red"><strong>Note from the Owner</strong></p>
@@ -52,7 +54,9 @@ We build, improve and fix our plugins with heavy use of AI, so issues usually ge
 <p align="center">
   Capacitor Data Storage SQlite Plugin is a custom Native Capacitor plugin providing a key-value permanent store for simple data of <strong>type string only</strong> to SQLite on IOS, Android and Electron platforms and to IndexDB for the Web platform.</p>
 
-## Why Data Storage SQLite?
+<a id="why-data-storage-sqlite"></a>
+
+## Why use the Capacitor Data Storage SQLite plugin?
 
 A maintained, community-driven plugin providing simple key-value storage backed by SQLite. Originally created by @jepiqueau and now maintained by Capgo:
 
@@ -65,14 +69,14 @@ A maintained, community-driven plugin providing simple key-value storage backed 
 Perfect for apps needing simple, reliable local storage without complex SQL queries.
 
 <p align="center">
-  <img src="https://img.shields.io/maintenance/yes/2024?style=flat-square" />
-  <a href="https://github.com/Cap-go/capacitor-data-storage-sqlite/actions?query=workflow%3A%22CI%22"><img src="https://img.shields.io/github/workflow/status/Cap-go/capacitor-data-storage-sqlite/CI?style=flat-square" /></a>
-  <a href="https://www.npmjs.com/package/Cap-go/capacitor-data-storage-sqlite"><img src="https://img.shields.io/npm/l/capacitor-data-storage-sqlite.svg?style=flat-square" /></a>
+  <img src="https://img.shields.io/maintenance/yes/2024?style=flat-square" alt="Maintenance status badge" />
+  <a href="https://github.com/Cap-go/capacitor-data-storage-sqlite/actions?query=workflow%3A%22CI%22"><img src="https://img.shields.io/github/workflow/status/Cap-go/capacitor-data-storage-sqlite/CI?style=flat-square" alt="CI status badge" /></a>
+  <a href="https://www.npmjs.com/package/Cap-go/capacitor-data-storage-sqlite"><img src="https://img.shields.io/npm/l/capacitor-data-storage-sqlite.svg?style=flat-square" alt="NPM license badge" /></a>
 <br>
-  <a href="https://www.npmjs.com/package/Cap-go/capacitor-data-storage-sqlite"><img src="https://img.shields.io/npm/dw/capacitor-data-storage-sqlite?style=flat-square" /></a>
-  <a href="https://www.npmjs.com/package/Cap-go/capacitor-data-storage-sqlite"><img src="https://img.shields.io/npm/v/capacitor-data-storage-sqlite?style=flat-square" /></a>
+  <a href="https://www.npmjs.com/package/Cap-go/capacitor-data-storage-sqlite"><img src="https://img.shields.io/npm/dw/capacitor-data-storage-sqlite?style=flat-square" alt="NPM weekly downloads badge" /></a>
+  <a href="https://www.npmjs.com/package/Cap-go/capacitor-data-storage-sqlite"><img src="https://img.shields.io/npm/v/capacitor-data-storage-sqlite?style=flat-square" alt="NPM version badge" /></a>
 <!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
-<a href="#contributors-"><img src="https://img.shields.io/badge/all%20contributors-4-orange?style=flat-square" /></a>
+<a href="#contributors-"><img src="https://img.shields.io/badge/all%20contributors-4-orange?style=flat-square" alt="All contributors badge" /></a>
 <!-- ALL-CONTRIBUTORS-BADGE:END -->
 </p>
 
@@ -93,9 +97,11 @@ meaning that it will not work in IE11 without additional JavaScript transformati
 
 ## Documentation
 
-The most complete doc is available here: https://capgo.app/docs/plugins/data-storage-sqlite/
+Read the full [Capacitor Data Storage SQLite plugin documentation](https://capgo.app/docs/plugins/data-storage-sqlite/) on the Capgo docs.
 
-## Compatibility
+<a id="compatibility"></a>
+
+## Capacitor version compatibility
 
 | Plugin version | Capacitor compatibility | Maintained |
 | -------------- | ----------------------- | ---------- |
@@ -107,20 +113,9 @@ The most complete doc is available here: https://capgo.app/docs/plugins/data-sto
 
 > **Note:** The major version of this plugin follows the major version of Capacitor. Use the version that matches your Capacitor installation (e.g., plugin v9 for Capacitor 9). Only the latest major version is actively maintained.
 
-## Migrating from v8 to v9
+<a id="installation"></a>
 
-v9 of `@capgo/capacitor-data-storage-sqlite` targets Capacitor 9. Update Capacitor and this plugin together, then sync the native projects:
-
-```bash
-npm install @capacitor/core@^9.0.0 @capacitor/cli@^9.0.0 @capacitor/ios@^9.0.0 @capacitor/android@^9.0.0 @capgo/capacitor-data-storage-sqlite@^9.0.0
-npx cap sync
-```
-
-Capacitor 9 needs Node.js 24+, iOS 16+ (Xcode 27) and Android minSdk 26 / compileSdk 37. Follow the official [Capacitor 9 update guide](https://capacitorjs.com/docs/updating/9-0) for the app side changes.
-
-No plugin API was removed: the JavaScript API of v9 is the same as v8.
-
-## Installation
+## Install the Capacitor Data Storage SQLite plugin
 
 You can use our AI-Assisted Setup to install the plugin. Add the Capgo skills to your AI tool using the following command:
 
@@ -209,7 +204,9 @@ No configuration required for this plugin
 | importFromJson               | ✅      | ✅  | ✅       | ✅  |
 | exportToJson                 | ✅      | ✅  | ✅       | ✅  |
 
-## Documentation
+<a id="documentation-1"></a>
+
+## API and usage guides
 
 - [API_Documentation](docs/API.md)
 
@@ -285,6 +282,19 @@ Avoid editing those files directly; they are overwritten on install. Prefer `cap
 To open an encrypted `.db` in a desktop SQLCipher tool, use the same passphrase you configured as `encryptionSecret` (or the current secret after a `newsecret` rekey).
 
 
+## Migrating from v8 to v9
+
+v9 of `@capgo/capacitor-data-storage-sqlite` targets Capacitor 9. Update Capacitor and this plugin together, then sync the native projects:
+
+```bash
+npm install @capacitor/core@^9.0.0 @capacitor/cli@^9.0.0 @capacitor/ios@^9.0.0 @capacitor/android@^9.0.0 @capgo/capacitor-data-storage-sqlite@^9.0.0
+npx cap sync
+```
+
+Capacitor 9 needs Node.js 24+, iOS 16+ (Xcode 27) and Android minSdk 26 / compileSdk 37. Follow the official [Capacitor 9 update guide](https://capacitorjs.com/docs/updating/9-0) for the app side changes.
+
+No plugin API was removed: the JavaScript API of v9 is the same as v8.
+
 ## Contributors ✨
 
 Thanks goes to these wonderful people ([emoji key](https://allcontributors.org/docs/en/emoji-key)):
@@ -294,10 +304,10 @@ Thanks goes to these wonderful people ([emoji key](https://allcontributors.org/d
 <!-- markdownlint-disable -->
 <table>
   <tr>
-    <td align="center"><a href="https://github.com/jepiqueau"><img src="https://avatars3.githubusercontent.com/u/16580653?v=4" width="100px;" alt=""/><br /><sub><b>Jean Pierre Quéau</b></sub></a><br /><a href="https://github.com/capacitor-data-storage-sqlite/commits?author=jepiqueau" title="Code">💻</a></td>
-    <td align="center"><a href="https://github.com/mwpb"><img src="https://avatars.githubusercontent.com/u/12957941?v=4" width="100px;" alt=""/><br /><sub><b>Matthew Burke</b></sub></a><br /><a href="https://github.com/capacitor-data-storage-sqlite/commits?author=jepiqueau" title="Documentation">📖</a></td>    
-    <td align="center"><a href="https://github.com/mwpb"><img src="https://avatars.githubusercontent.com/u/1745820?v=4" width="100px;" alt=""/><br /><sub><b>Kevin van Schaijk</b></sub></a><br /><a href="https://github.com/capacitor-data-storage-sqlite/commits?author=jepiqueau" title="Code">💻</a></td>  
-    <td align="center"><a href="https://github.com/garbit"><img src="https://avatars.githubusercontent.com/u/555396?v=4" width="100px;" alt=""/><br /><sub><b>Andy Garbett</b></sub></a><br /><a href="https://github.com/capacitor-data-storage-sqlite/commits?author=jepiqueau" title="Documentation">📖</a></td>    
+    <td align="center"><a href="https://github.com/jepiqueau"><img src="https://avatars3.githubusercontent.com/u/16580653?v=4" width="100px;" alt="Contributor avatar"/><br /><sub><b>Jean Pierre Quéau</b></sub></a><br /><a href="https://github.com/capacitor-data-storage-sqlite/commits?author=jepiqueau" title="Code">💻</a></td>
+    <td align="center"><a href="https://github.com/mwpb"><img src="https://avatars.githubusercontent.com/u/12957941?v=4" width="100px;" alt="Contributor avatar"/><br /><sub><b>Matthew Burke</b></sub></a><br /><a href="https://github.com/capacitor-data-storage-sqlite/commits?author=jepiqueau" title="Documentation">📖</a></td>    
+    <td align="center"><a href="https://github.com/mwpb"><img src="https://avatars.githubusercontent.com/u/1745820?v=4" width="100px;" alt="Contributor avatar"/><br /><sub><b>Kevin van Schaijk</b></sub></a><br /><a href="https://github.com/capacitor-data-storage-sqlite/commits?author=jepiqueau" title="Code">💻</a></td>  
+    <td align="center"><a href="https://github.com/garbit"><img src="https://avatars.githubusercontent.com/u/555396?v=4" width="100px;" alt="Contributor avatar"/><br /><sub><b>Andy Garbett</b></sub></a><br /><a href="https://github.com/capacitor-data-storage-sqlite/commits?author=jepiqueau" title="Documentation">📖</a></td>    
      
   </tr>
 </table>
@@ -305,6 +315,8 @@ Thanks goes to these wonderful people ([emoji key](https://allcontributors.org/d
 <!-- markdownlint-enable -->
 <!-- prettier-ignore-end -->
 
+
+## Capacitor Data Storage SQLite plugin API
 
 <docgen-index>
 
@@ -729,13 +741,13 @@ Get the native Capacitor plugin version
 
 #### capOpenStorageOptions
 
-| Prop             | Type                                                                | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| ---------------- | ------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **`database`**   | <code>string</code>                                                 | The storage database name                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| **`table`**      | <code>string</code>                                                 | The storage table name                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| **`encrypted`**  | <code>boolean</code>                                                | Set to true for database encryption                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| **`mode`**       | <code>string</code>                                                 | Set the mode for database encryption on iOS and Android. - `encryption` — encrypt an existing plaintext database with the configured passphrase - `secret` — open or create an encrypted database with the configured passphrase - `newsecret` — rekey an encrypted database from `encryptionSecret` to `encryptionNewSecret` Passphrases are set in `capacitor.config` under `plugins.CapgoCapacitorDataStorageSqlite` (see {@link CapgoCapacitorDataStorageSqliteConfig}). Defaults are defined in the plugin's `Global` sources if you do not configure them. |
-| **`autoVacuum`** | <code><a href="#capsqliteautovacuum">capSQLiteAutoVacuum</a></code> | Set the SQLite auto_vacuum mode for the store. Use `none`/`0`, `full`/`1`, or `incremental`/`2`. iOS, Android, and Electron only. Web ignores this option.                                                                                                                                                                                                                                                                                                                                                                                                       |
+| Prop             | Type                                                                | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| ---------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **`database`**   | <code>string</code>                                                 | The storage database name                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| **`table`**      | <code>string</code>                                                 | The storage table name                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| **`encrypted`**  | <code>boolean</code>                                                | Set to true for database encryption                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| **`mode`**       | <code>string</code>                                                 | Set the mode for database encryption on iOS and Android. - `encryption`: encrypt an existing plaintext database with the configured passphrase - `secret`: open or create an encrypted database with the configured passphrase - `newsecret`: rekey an encrypted database from `encryptionSecret` to `encryptionNewSecret` Passphrases are set in `capacitor.config` under `plugins.CapgoCapacitorDataStorageSqlite` (see {@link CapgoCapacitorDataStorageSqliteConfig}). Defaults are defined in the plugin's `Global` sources if you do not configure them. |
+| **`autoVacuum`** | <code><a href="#capsqliteautovacuum">capSQLiteAutoVacuum</a></code> | Set the SQLite auto_vacuum mode for the store. Use `none`/`0`, `full`/`1`, or `incremental`/`2`. iOS, Android, and Electron only. Web ignores this option.                                                                                                                                                                                                                                                                                                                                                                                                    |
 
 
 #### capStorageOptions
