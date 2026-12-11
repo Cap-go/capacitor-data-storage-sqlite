@@ -305,6 +305,16 @@ Thanks goes to these wonderful people ([emoji key](https://allcontributors.org/d
 <!-- markdownlint-enable -->
 <!-- prettier-ignore-end -->
 
+<!-- capgo-related-plugins:start -->
+## Related Capgo Plugins
+
+### Need more features? Full-suite Capgo plugins
+
+This plugin is a focused, lightweight package. If you need a broader native feature set in one plugin:
+
+- [`@capgo/capacitor-fast-sql`](https://github.com/Cap-go/capacitor-fast-sql) ([docs](https://capgo.app/docs/plugins/fast-sql/)) — Need more than Persistent native SQLite-backed storage on iOS, Android, and Web? `@capgo/capacitor-fast-sql` includes this plus Arbitrary relational SQL queries, indexes, joins, transactions with isolation levels, BLOBs, and high-throughput local HTTP transport for large/sync datasets.
+
+<!-- capgo-related-plugins:end -->
 
 <docgen-index>
 
