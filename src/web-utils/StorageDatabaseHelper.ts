@@ -71,16 +71,14 @@ export class StorageDatabaseHelper {
       };
 
       DBOpenRequest.onsuccess = () => {
-        let result: string[] = [];
         const db = DBOpenRequest.result;
-        const retList = db.objectStoreNames;
-        const values = Object.values(retList);
-        for (const val of values) {
-          if (val.substring(0, 12) != 'local-forage') {
-            result = [...result, val];
-          }
+        try {
+          resolve(Object.values(db.objectStoreNames).filter((name) => !name.startsWith('local-forage')));
+        } catch (err) {
+          reject(err);
+        } finally {
+          db.close();
         }
-        return resolve(result);
       };
     });
   }
