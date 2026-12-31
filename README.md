@@ -2,7 +2,7 @@
 
 Store key and value strings in SQLite from your Capacitor app, with multiple stores and tables and optional encryption on iOS and Android. A simple, persistent alternative to localStorage.
 
-`@capgo/capacitor-data-storage-sqlite` is a Capacitor plugin for iOS, Android, Electron and Web, usable in Ionic and plain Capacitor apps.
+`@capgo/capacitor-data-storage-sqlite` is a Capacitor plugin for iOS, Android and Web, usable in Ionic and plain Capacitor apps.
 
 <a href="https://capgo.app/?ref=plugin_data_storage_sqlite"><img src="https://capgo.app/readme-banner.svg?repo=Cap-go/capacitor-data-storage-sqlite" alt="Capgo - Build Capacitor apps with AI, ship updates instantly" /></a>
 
@@ -37,7 +37,7 @@ We build, improve and fix our plugins with heavy use of AI, so issues usually ge
 - **Encryption**: optional encrypted stores on iOS and Android via SQLCipher.
 - **JSON import and export**: `importFromJson()`, `isJsonValid()` and `exportToJson()`.
 - **Filtering**: `filtervalues()` returns values for keys that match a filter.
-- **Platforms**: iOS, Android, Electron and Web. Web stores data in the browser with the same key value API.
+- **Platforms**: iOS, Android and Web. Web stores data in the browser with the same key value API. Electron source is in the repo, but the published npm package does not ship a built Electron implementation yet.
 
 <p align="center"><br><img src="https://user-images.githubusercontent.com/236501/85893648-1c92e880-b7a8-11ea-926d-95355b8175c7.png" alt="Capacitor Data Storage SQLite plugin logo" width="128" height="128" /></p>
 <h3 align="center">DATA STORAGE SQLITE</h3>
