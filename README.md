@@ -52,7 +52,7 @@ We build, improve and fix our plugins with heavy use of AI, so issues usually ge
 <br>We will forever be thankful for the work he did.</p>
 <br>
 <p align="center">
-  Capacitor Data Storage SQlite Plugin is a custom Native Capacitor plugin providing a key-value permanent store for simple data of <strong>type string only</strong> to SQLite on IOS, Android and Electron platforms and to IndexDB for the Web platform.</p>
+  Capacitor Data Storage SQlite Plugin is a custom Native Capacitor plugin providing a key-value permanent store for simple data of <strong>type string only</strong> to SQLite on IOS and Android platforms and to IndexDB for the Web platform.</p>
 
 <a id="why-data-storage-sqlite"></a>
 
@@ -61,7 +61,7 @@ We build, improve and fix our plugins with heavy use of AI, so issues usually ge
 A maintained, community-driven plugin providing simple key-value storage backed by SQLite. Originally created by @jepiqueau and now maintained by Capgo:
 
 - **Simple API** - Easy key-value storage interface for string data
-- **Cross-platform** - Works on iOS, Android, Electron, and Web (IndexedDB)
+- **Cross-platform** - Works on iOS, Android, and Web (IndexedDB)
 - **SQLite backing** - Reliable, encrypted storage on native platforms
 - **Import/Export** - JSON import/export for data migration
 - **Multi-table support** - Organize data across multiple tables
@@ -145,31 +145,15 @@ npx cap sync
 npm install --save localforage
 ```
 
-- On Electron
-```bash
-npm install --save @capacitor-community/electron
-npx cap add @capacitor-community/electron
-```
-Go to the Electron folder of your application
-
-```bash
-cd electron
-npm install --save sqlite3
-npm install --save-dev @types/sqlite3
-npm run build
-cd ..
-npx cap sync @capacitor-community/electron
-```
+- On Electron, there is no supported setup yet. The Electron source is in the `electron/` folder of this repo, but the published npm package does not ship a built Electron implementation.
 
 Then build YOUR_APPLICATION
 
 ```
 npm run build
 npx cap copy
-npx cap copy @capacitor-community/electron
 npx cap open ios
 npx cap open android
-npx cap open @capacitor-community/electron
 ionic serve
 ```
 
@@ -179,30 +163,30 @@ No configuration required for this plugin
 
 ## Supported methods
 
-| Name                         | Android | iOS | Electron | Web |
-| :--------------------------- | :------ | :-- | :------- | :-- |
-| openStore (non-encrypted DB) | ✅      | ✅  | ✅       | ✅  |
-| openStore (encrypted DB)     | ✅      | ✅  | ❌       | ❌  |
-| closeStore                   | ✅      | ✅  | ✅       | ❌  |
-| isStoreOpen                  | ✅      | ✅  | ✅       | ❌  |
-| isStoreExists                | ✅      | ✅  | ✅       | ❌  |
-| deleteStore                  | ✅      | ✅  | ✅       | ❌  |
-| setTable                     | ✅      | ✅  | ✅       | ✅  |
-| set                          | ✅      | ✅  | ✅       | ✅  |
-| get                          | ✅      | ✅  | ✅       | ✅  |
-| iskey                        | ✅      | ✅  | ✅       | ✅  |
-| keys                         | ✅      | ✅  | ✅       | ✅  |
-| values                       | ✅      | ✅  | ✅       | ✅  |
-| filtervalues                 | ✅      | ✅  | ✅       | ✅  |
-| keysvalues                   | ✅      | ✅  | ✅       | ✅  |
-| remove                       | ✅      | ✅  | ✅       | ✅  |
-| clear                        | ✅      | ✅  | ✅       | ✅  |
-| isTable                      | ✅      | ✅  | ✅       | ✅  |
-| tables                       | ✅      | ✅  | ✅       | ✅  |
-| deleteTable                  | ✅      | ✅  | ✅       | ❌  |
-| isJsonValid                  | ✅      | ✅  | ✅       | ✅  |
-| importFromJson               | ✅      | ✅  | ✅       | ✅  |
-| exportToJson                 | ✅      | ✅  | ✅       | ✅  |
+| Name                         | Android | iOS | Web |
+| :--------------------------- | :------ | :-- | :-- |
+| openStore (non-encrypted DB) | ✅      | ✅  | ✅  |
+| openStore (encrypted DB)     | ✅      | ✅  | ❌  |
+| closeStore                   | ✅      | ✅  | ❌  |
+| isStoreOpen                  | ✅      | ✅  | ❌  |
+| isStoreExists                | ✅      | ✅  | ❌  |
+| deleteStore                  | ✅      | ✅  | ❌  |
+| setTable                     | ✅      | ✅  | ✅  |
+| set                          | ✅      | ✅  | ✅  |
+| get                          | ✅      | ✅  | ✅  |
+| iskey                        | ✅      | ✅  | ✅  |
+| keys                         | ✅      | ✅  | ✅  |
+| values                       | ✅      | ✅  | ✅  |
+| filtervalues                 | ✅      | ✅  | ✅  |
+| keysvalues                   | ✅      | ✅  | ✅  |
+| remove                       | ✅      | ✅  | ✅  |
+| clear                        | ✅      | ✅  | ✅  |
+| isTable                      | ✅      | ✅  | ✅  |
+| tables                       | ✅      | ✅  | ✅  |
+| deleteTable                  | ✅      | ✅  | ❌  |
+| isJsonValid                  | ✅      | ✅  | ✅  |
+| importFromJson               | ✅      | ✅  | ✅  |
+| exportToJson                 | ✅      | ✅  | ✅  |
 
 <a id="documentation-1"></a>
 
@@ -246,7 +230,7 @@ The IOS & Android code use SQLCipher allowing for database encryption.
 The Android code is now based on `androidx.sqlite`. The database is not closed anymore after each transaction for performance improvement.
 You must manage the `close` of the database before opening a new database.
 The Web code use `localforage` package to store the datastore in the Browser.
-The Electron code use `sqlite3`package
+The Electron source in this repo uses the `sqlite3` package, but it is not built into the published npm package.
 
 
 ## Database encryption passphrases
