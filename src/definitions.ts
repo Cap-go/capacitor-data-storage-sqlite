@@ -190,7 +190,7 @@ export interface capOpenStorageOptions {
    * Set the SQLite auto_vacuum mode for the store.
    *
    * Use `none`/`0`, `full`/`1`, or `incremental`/`2`.
-   * iOS, Android, and Electron only. Web ignores this option.
+   * iOS and Android only. Web ignores this option.
    */
   autoVacuum?: capSQLiteAutoVacuum;
 }
