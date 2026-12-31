@@ -10,16 +10,13 @@ import { Data } from './Data';
 export class StorageDatabaseHelper {
   private _db: any = null;
   private _dbName: string;
-  private _tableName: string;
 
   constructor(dbName: string, tableName: string) {
     const res: boolean = this.openStore(dbName, tableName);
     if (res) {
       this._dbName = dbName;
-      this._tableName = tableName;
     } else {
       this._dbName = '';
-      this._tableName = '';
       throw new Error('openStore return false');
     }
   }
@@ -74,16 +71,14 @@ export class StorageDatabaseHelper {
       };
 
       DBOpenRequest.onsuccess = () => {
-        let result: string[] = [];
         const db = DBOpenRequest.result;
-        const retList = db.objectStoreNames;
-        const values = Object.values(retList);
-        for (const val of values) {
-          if (val.substring(0, 12) != 'local-forage') {
-            result = [...result, val];
-          }
+        try {
+          resolve(Object.values(db.objectStoreNames).filter((name) => !name.startsWith('local-forage')));
+        } catch (err) {
+          reject(err);
+        } finally {
+          db.close();
         }
-        return resolve(result);
       };
     });
   }
@@ -201,50 +196,19 @@ export class StorageDatabaseHelper {
     return Promise.resolve(changes);
   }
   async exportJson(): Promise<JsonStore> {
-    const retJson: JsonStore = {} as JsonStore;
-    const prevTableName: string = this._tableName;
-    try {
-      retJson.database = this._dbName.slice(0, -3);
-      retJson.encrypted = false;
-      retJson.tables = [];
-      // get the table list
-      const tables: string[] = await this.tables();
-      for (const table of tables) {
-        this._tableName = table;
-        const retTable: JsonTable = {} as JsonTable;
-        retTable.name = table;
-        retTable.values = [];
-        const res: boolean = this.openStore(this._dbName, this._tableName);
-        if (res) {
-          const dataTable: Data[] = await this.keysvalues();
-          for (const tdata of dataTable) {
-            const retData: capDataStorageOptions = {} as capDataStorageOptions;
-            if (tdata.name != null) {
-              retData.key = tdata.name;
-              retData.value = tdata.value;
-              retTable.values = [...retTable.values, retData];
-            } else {
-              return Promise.reject('Data.name is undefined');
-            }
-          }
-          retJson.tables = [...retJson.tables, retTable];
-        } else {
-          const msg = `Could not open ${this._dbName} ${this._tableName} `;
-          this._tableName = prevTableName;
-          return Promise.reject(msg);
+    const tables: JsonTable[] = [];
+    for (const name of await this.tables()) {
+      // Export through a separate handle so reads and writes keep using the selected table.
+      const source = new StorageDatabaseHelper(this._dbName, name);
+      const values: capDataStorageOptions[] = [];
+      for (const data of await source.keysvalues()) {
+        if (data.name == null) {
+          return Promise.reject('Data.name is undefined');
         }
+        values.push({ key: data.name, value: data.value });
       }
-      this._tableName = prevTableName;
-      const res: boolean = this.openStore(this._dbName, this._tableName);
-      if (res) {
-        return Promise.resolve(retJson);
-      } else {
-        const msg = `Could not open ${this._dbName} ${this._tableName} `;
-        return Promise.reject(msg);
-      }
-    } catch (err) {
-      this._tableName = prevTableName;
-      return Promise.reject(err);
+      tables.push({ name, values });
     }
+    return { database: this._dbName.slice(0, -3), encrypted: false, tables };
   }
 }
